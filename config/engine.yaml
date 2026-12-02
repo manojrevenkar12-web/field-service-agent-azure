@@ -1,0 +1,9 @@
+retrieval:
+  top_k: 5
+  rrf_k: 60
+diagnosis:
+  min_confidence: 0.6             # below this, a remote expert reviews before dispatch
+  weights: {code: 1.0, log: 2.2, photo: 1.6, prior: 1.0}
+seeds:
+  dev: [1, 2]
+  heldout: [41, 42, 43]

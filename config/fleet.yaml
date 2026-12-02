@@ -1,0 +1,54 @@
+# Four machine families an equipment maker services. Each fault: error codes it raises, what the log shows,
+# what a photo shows, parts per hardware revision, safety class, hours to repair, how common it is.
+# Codes are shared between faults on purpose: an error code alone rarely names the cause.
+# Signatures: temp_rise, pressure_drop, current_spike, vibration, intermittent, flow_drop, none.
+models:
+  VP-200:
+    name: Dry vacuum pump
+    revisions: [A, B]
+    faults:
+      bearing_wear:      {codes: [E214, E301], log: vibration,     photo: [none],            parts: {A: VP-4410-01, B: VP-4410-02}, safety: [loto, hot_surface], hours: 3.0, freq: 0.24}
+      inlet_valve_stuck: {codes: [E214, E118], log: pressure_drop, photo: [none],            parts: {A: VP-2201-01, B: VP-2201-01}, safety: [loto],              hours: 1.5, freq: 0.18}
+      oil_seal_leak:     {codes: [E301],       log: temp_rise,     photo: [oil_leak],        parts: {A: VP-3305-01, B: VP-3305-03}, safety: [loto, hot_surface], hours: 2.0, freq: 0.16}
+      cooling_fan:       {codes: [E450, E301], log: temp_rise,     photo: [none],            parts: {A: VP-5120-01, B: VP-5120-02}, safety: [loto],              hours: 1.0, freq: 0.14}
+      controller_board:  {codes: [E900, E118], log: intermittent,  photo: [burnt_connector], parts: {A: VP-9001-04, B: VP-9001-05}, safety: [loto, high_voltage], hours: 2.5, freq: 0.10}
+      motor_winding:     {codes: [E512, E214], log: current_spike, photo: [burnt_connector], parts: {A: VP-6000-01, B: VP-6000-01}, safety: [loto, high_voltage], hours: 4.0, freq: 0.18}
+  CH-60:
+    name: Process chiller
+    revisions: ["1", "2"]
+    faults:
+      refrigerant_leak:  {codes: [C21, C40],   log: pressure_drop, photo: [ice_on_coil, oil_leak], parts: {"1": CH-1100-01, "2": CH-1100-01}, safety: [refrigerant_cert, loto], hours: 4.0, freq: 0.22}
+      condenser_fan:     {codes: [C33, C21],   log: temp_rise,     photo: [none],            parts: {"1": CH-3300-02, "2": CH-3300-04}, safety: [loto],              hours: 1.5, freq: 0.2}
+      expansion_valve:   {codes: [C40],        log: pressure_drop, photo: [ice_on_coil],     parts: {"1": CH-4400-01, "2": CH-4400-02}, safety: [refrigerant_cert, loto], hours: 3.0, freq: 0.16}
+      flow_sensor:       {codes: [C12, C33],   log: flow_drop,     photo: [none],            parts: {"1": CH-1200-01, "2": CH-1200-03}, safety: [loto],              hours: 1.0, freq: 0.2}
+      compressor_relay:  {codes: [C55, C21],   log: current_spike, photo: [burnt_connector], parts: {"1": CH-5500-01, "2": CH-5500-01}, safety: [loto, high_voltage], hours: 2.0, freq: 0.12}
+      dirty_condenser:   {codes: [C33],        log: temp_rise,     photo: [dirty_coil],      parts: {"1": none, "2": none},             safety: [loto],              hours: 1.0, freq: 0.10}
+  PL-400:
+    name: Packaging line
+    revisions: [R1, R2]
+    faults:
+      worn_belt:         {codes: [P07, P19],   log: intermittent,  photo: [worn_belt],       parts: {R1: PL-0700-01, R2: PL-0700-02}, safety: [loto],              hours: 1.5, freq: 0.22}
+      photo_eye_dirty:   {codes: [P19],        log: intermittent,  photo: [none],            parts: {R1: none, R2: none},               safety: [],                  hours: 0.5, freq: 0.18}
+      servo_drive:       {codes: [P31, P07],   log: current_spike, photo: [none],            parts: {R1: PL-3100-01, R2: PL-3100-03}, safety: [loto, high_voltage], hours: 3.0, freq: 0.16}
+      vacuum_gripper:    {codes: [P44, P19],   log: pressure_drop, photo: [worn_cup],        parts: {R1: PL-4400-01, R2: PL-4400-01}, safety: [loto],              hours: 1.0, freq: 0.2}
+      io_module:         {codes: [P90, P31],   log: intermittent,  photo: [loose_cable],     parts: {R1: PL-9000-02, R2: PL-9000-04}, safety: [loto, high_voltage], hours: 2.0, freq: 0.12}
+      gearbox:           {codes: [P07, P58],   log: vibration,     photo: [oil_leak],        parts: {R1: PL-5800-01, R2: PL-5800-02}, safety: [loto],              hours: 5.0, freq: 0.12}
+  RH-7:
+    name: Robotic handler
+    revisions: [A, B]
+    faults:
+      joint_encoder:     {codes: [R12, R70],   log: intermittent,  photo: [none],            parts: {A: RH-1200-01, B: RH-1200-02}, safety: [loto],              hours: 2.5, freq: 0.22}
+      gripper_actuator:  {codes: [R33],        log: pressure_drop, photo: [worn_cup],        parts: {A: RH-3300-01, B: RH-3300-01}, safety: [loto],              hours: 1.5, freq: 0.2}
+      safety_interlock:  {codes: [R01, R70],   log: none,          photo: [loose_cable],     parts: {A: RH-0100-03, B: RH-0100-04}, safety: [loto],              hours: 1.0, freq: 0.16}
+      cable_harness:     {codes: [R70, R12],   log: intermittent,  photo: [loose_cable],     parts: {A: RH-7000-01, B: RH-7000-02}, safety: [loto, high_voltage], hours: 3.5, freq: 0.16}
+      servo_amp:         {codes: [R55, R12],   log: current_spike, photo: [burnt_connector], parts: {A: RH-5500-02, B: RH-5500-02}, safety: [loto, high_voltage], hours: 2.0, freq: 0.14}
+      brake_wear:        {codes: [R40, R70],   log: vibration,     photo: [none],            parts: {A: RH-4000-01, B: RH-4000-01}, safety: [loto],              hours: 2.0, freq: 0.12}
+fleet_size: 220            # machines per seed
+cases_per_seed: 260        # service cases over the period
+new_revision_share: 0.45   # machines on the newer hardware revision
+customers: 18
+languages: {en: 0.6, nl: 0.25, de: 0.15}
+unconnected_share: 0.2   # machines that send no sensor log
+unlisted_share: 0.07       # causes no manual lists (installation errors, damage, a part outside the tables)
+spurious_code_share: 0.12  # a second, unrelated error code fires during the stop
+stale_revision_share: 0.06 # the installed-base record shows the old hardware revision after a field upgrade

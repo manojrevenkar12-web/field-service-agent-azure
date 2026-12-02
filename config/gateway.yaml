@@ -1,0 +1,21 @@
+# One month of Azure OpenAI traffic from the service agents (all desks, all regions), minute by minute.
+# Capacities and prices are illustrative assumptions for comparing designs, not Azure list prices.
+hours: 720
+base_requests_per_min: 40
+peak_requests_per_min: 300       # weekday mornings
+tokens_per_request: 7200
+ptu:
+  tokens_per_min: 1_500_000      # reserved (provisioned throughput) deployment in the primary region
+  eur_per_month: 26000
+  latency_ms: 1100
+payg:
+  quota_tokens_per_min: 1_000_000
+  eur_per_1k_tokens: 0.0024
+  latency_ms: 1900
+second_region:                   # a pay-as-you-go deployment in a second region
+  quota_tokens_per_min: 2_400_000   # pay-as-you-go quota costs nothing until it is used, so size it for the whole peak
+  extra_latency_ms: 140
+outage: {start_hour: 417, hours: 3}   # the primary region stops answering (a Thursday, 09:00)
+dead_region_timeout_s: 30        # a call to a region that does not answer waits this long before failing over
+max_queue_minutes: 3             # throttled requests wait in the queue at most this long, then fail
+slo_p95_ms: 6000

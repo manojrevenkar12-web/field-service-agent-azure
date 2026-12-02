@@ -1,0 +1,144 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: field-service
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: fsa-agent
+  namespace: field-service
+  annotations:
+    azure.workload.identity/client-id: "${AGENT_CLIENT_ID}"   # output agentClientId of infra/bicep
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fsa-config
+  namespace: field-service
+data:
+  FSA_SB_NAMESPACE: "${SERVICE_BUS_NAMESPACE}"
+  FSA_SB_QUEUE: cases
+  FSA_OPENAI_PRIMARY: "${OPENAI_PRIMARY_ENDPOINT}"
+  FSA_OPENAI_SECONDARY: "${OPENAI_SECONDARY_ENDPOINT}"
+  FSA_SEARCH_ENDPOINT: "${SEARCH_ENDPOINT}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fsa-api
+  namespace: field-service
+  labels: {app: fsa-api}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: fsa-api}
+  template:
+    metadata:
+      labels:
+        app: fsa-api
+        azure.workload.identity/use: "true"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics
+    spec:
+      serviceAccountName: fsa-agent
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {app: fsa-api}
+      containers:
+        - name: api
+          image: "${REGISTRY}/field-service-agent:${TAG}"
+          args: ["fsa", "serve", "--port", "8080"]
+          ports: [{containerPort: 8080, name: http}]
+          envFrom: [{configMapRef: {name: fsa-config}}]
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 250m, memory: 384Mi}
+            limits: {memory: 768Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fsa-api
+  namespace: field-service
+spec:
+  selector: {app: fsa-api}
+  ports: [{port: 80, targetPort: http, name: http}]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: fsa-api
+  namespace: field-service
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: fsa-api}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fsa-worker
+  namespace: field-service
+  labels: {app: fsa-worker}
+spec:
+  replicas: 0            # KEDA scales this on queue length
+  selector:
+    matchLabels: {app: fsa-worker}
+  template:
+    metadata:
+      labels:
+        app: fsa-worker
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: fsa-agent
+      terminationGracePeriodSeconds: 120   # finish the case in hand (lock duration is 2 minutes)
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: worker
+          image: "${REGISTRY}/field-service-agent:${TAG}"
+          args: ["fsa", "worker"]
+          envFrom: [{configMapRef: {name: fsa-config}}]
+          resources:
+            requests: {cpu: 250m, memory: 384Mi}
+            limits: {memory: 768Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: fsa-default
+  namespace: field-service
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-system
+      ports: [{port: 8080, protocol: TCP}]

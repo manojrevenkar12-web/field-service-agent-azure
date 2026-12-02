@@ -1,0 +1,12 @@
+# Simulated Azure OpenAI deployments and how they read tickets, logs and photos. Assumptions, not benchmarks.
+deployments:                      # Azure OpenAI deployment names are set per tenant; prices are assumptions
+  fast: {model: fast-deployment, eur_per_1k_in: 0.00037, eur_per_1k_out: 0.0015, ms_per_1k_out: 900}
+  main: {model: main-deployment, eur_per_1k_in: 0.0019, eur_per_1k_out: 0.0074, ms_per_1k_out: 2200}
+vision_finding_error: 0.15        # misses or invents a visible finding on a technician photo
+symptom_extraction_error: 0.08    # misreads the ticket's symptom (multilingual)
+rag_chatbot:
+  picks_right_cause_if_retrieved: 0.62
+  omits_safety_step: 0.12
+  invents_part_number: 0.35       # when the right part table is not in the retrieved passages
+agent_tokens: {in: 6500, out: 700, calls: 4}
+chatbot_tokens: {in: 4000, out: 500, calls: 1}

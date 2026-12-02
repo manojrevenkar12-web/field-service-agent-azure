@@ -1,0 +1,445 @@
+{
+ "seeds": [
+  1,
+  2
+ ],
+ "paired_vs_agent": {
+  "status_quo": {
+   "first_time_fix": [
+    0.5057692307692307,
+    0.5923076923076923
+   ],
+   "downtime_h": [
+    -21.972601064327755,
+    -15.66502677772707
+   ]
+  },
+  "rag_chatbot": {
+   "first_time_fix": [
+    0.6076923076923076,
+    0.6885096153846151
+   ],
+   "downtime_h": [
+    -32.42613271724894,
+    -27.770231050081442
+   ]
+  },
+  "no_log_analysis": {
+   "first_time_fix": [
+    -0.0057692307692307696,
+    0.021153846153846155
+   ],
+   "downtime_h": [
+    -1.2625347584863966,
+    0.4514409197360936
+   ]
+  },
+  "no_photo": {
+   "first_time_fix": [
+    0.0019230769230769232,
+    0.03653846153846154
+   ],
+   "downtime_h": [
+    -2.5545065220913,
+    -0.141909310520272
+   ]
+  },
+  "no_revision_check": {
+   "first_time_fix": [
+    0.1519230769230769,
+    0.22115384615384615
+   ],
+   "downtime_h": [
+    -11.640338911042553,
+    -7.958206084622496
+   ]
+  },
+  "no_safety_rules": {
+   "first_time_fix": [
+    0.03653846153846154,
+    0.07692307692307693
+   ],
+   "downtime_h": [
+    -3.930492561105605,
+    -1.8249658799440793
+   ]
+  },
+  "no_expert_handoff": {
+   "first_time_fix": [
+    0.023076923076923078,
+    0.057692307692307696
+   ],
+   "downtime_h": [
+    -3.4943170332855455,
+    -1.3920812849178876
+   ]
+  },
+  "plain_vector_search": {
+   "first_time_fix": [
+    0.023076923076923078,
+    0.075
+   ],
+   "downtime_h": [
+    -4.062717445986681,
+    -1.0390964743578157
+   ]
+  }
+ },
+ "agent_misses": {
+  "cause not in any manual": 22,
+  "installed-base record shows the old revision": 22,
+  "wrong cause": 12
+ },
+ "designs": {
+  "status_quo": {
+   "cases": 520,
+   "first_time_fix": 0.34423076923076923,
+   "right_fault": 0.6884615384615385,
+   "right_part": 0.6615384615384615,
+   "wrong_parts": 175,
+   "safety_missing": 45,
+   "uncertified": 1,
+   "visits": 1.7903846153846155,
+   "downtime_h": 50.07745675188509,
+   "downtime_eur": 45069.71107669658,
+   "engineer_eur": 1269.8499974667538,
+   "expert_minutes": 0.0,
+   "model_eur": 0.0,
+   "latency_p95_s": 0.0
+  },
+  "rag_chatbot": {
+   "cases": 520,
+   "first_time_fix": 0.24423076923076922,
+   "right_fault": 0.6230769230769231,
+   "right_part": 0.26153846153846155,
+   "wrong_parts": 255,
+   "safety_missing": 108,
+   "uncertified": 7,
+   "visits": 1.7557692307692307,
+   "downtime_h": 61.50807935907112,
+   "downtime_eur": 55357.271423164006,
+   "engineer_eur": 1215.4818226163989,
+   "expert_minutes": 0.0,
+   "model_eur": 0.011300000000000003,
+   "latency_p95_s": 1.35
+  },
+  "agent": {
+   "cases": 520,
+   "first_time_fix": 0.8923076923076924,
+   "right_fault": 0.9346153846153846,
+   "right_part": 0.8923076923076924,
+   "wrong_parts": 55,
+   "safety_missing": 1,
+   "uncertified": 0,
+   "visits": 1.1076923076923078,
+   "downtime_h": 31.480554858686705,
+   "downtime_eur": 28332.49937281803,
+   "engineer_eur": 777.4862191946844,
+   "expert_minutes": 1.9230769230769231,
+   "model_eur": 0.011377430769230769,
+   "latency_p95_s": 2.28
+  },
+  "no_log_analysis": {
+   "cases": 520,
+   "first_time_fix": 0.8846153846153846,
+   "right_fault": 0.926923076923077,
+   "right_part": 0.8846153846153846,
+   "wrong_parts": 59,
+   "safety_missing": 2,
+   "uncertified": 0,
+   "visits": 1.1153846153846154,
+   "downtime_h": 31.86819144304697,
+   "downtime_eur": 28681.372298742273,
+   "engineer_eur": 783.6661053555576,
+   "expert_minutes": 3.1923076923076925,
+   "model_eur": 0.011377430769230769,
+   "latency_p95_s": 2.28
+  },
+  "no_photo": {
+   "cases": 520,
+   "first_time_fix": 0.8730769230769231,
+   "right_fault": 0.9153846153846154,
+   "right_part": 0.8730769230769231,
+   "wrong_parts": 66,
+   "safety_missing": 3,
+   "uncertified": 0,
+   "visits": 1.126923076923077,
+   "downtime_h": 32.80494136419798,
+   "downtime_eur": 29524.44722777818,
+   "engineer_eur": 792.4061904733377,
+   "expert_minutes": 4.653846153846154,
+   "model_eur": 0.009051000000000002,
+   "latency_p95_s": 1.854
+  },
+  "no_revision_check": {
+   "cases": 520,
+   "first_time_fix": 0.7057692307692308,
+   "right_fault": 0.9346153846153846,
+   "right_part": 0.7057692307692308,
+   "wrong_parts": 152,
+   "safety_missing": 1,
+   "uncertified": 0,
+   "visits": 1.2942307692307693,
+   "downtime_h": 41.20239425927251,
+   "downtime_eur": 37082.15483334526,
+   "engineer_eur": 884.4692497968103,
+   "expert_minutes": 1.9230769230769231,
+   "model_eur": 0.011377430769230769,
+   "latency_p95_s": 2.28
+  },
+  "no_safety_rules": {
+   "cases": 520,
+   "first_time_fix": 0.8365384615384616,
+   "right_fault": 0.9346153846153846,
+   "right_part": 0.8923076923076924,
+   "wrong_parts": 55,
+   "safety_missing": 63,
+   "uncertified": 31,
+   "visits": 1.1634615384615385,
+   "downtime_h": 34.30395028803214,
+   "downtime_eur": 30873.55525922892,
+   "engineer_eur": 799.8967876105589,
+   "expert_minutes": 1.9230769230769231,
+   "model_eur": 0.011377430769230769,
+   "latency_p95_s": 2.28
+  },
+  "no_expert_handoff": {
+   "cases": 520,
+   "first_time_fix": 0.8519230769230769,
+   "right_fault": 0.8903846153846153,
+   "right_part": 0.8519230769230769,
+   "wrong_parts": 75,
+   "safety_missing": 8,
+   "uncertified": 0,
+   "visits": 1.148076923076923,
+   "downtime_h": 33.901190895503795,
+   "downtime_eur": 30511.071805953423,
+   "engineer_eur": 808.4856691532378,
+   "expert_minutes": 0.0,
+   "model_eur": 0.011377430769230769,
+   "latency_p95_s": 2.28
+  },
+  "plain_vector_search": {
+   "cases": 520,
+   "first_time_fix": 0.8442307692307692,
+   "right_fault": 0.8846153846153846,
+   "right_part": 0.8442307692307692,
+   "wrong_parts": 81,
+   "safety_missing": 15,
+   "uncertified": 0,
+   "visits": 1.1557692307692307,
+   "downtime_h": 34.00805725195074,
+   "downtime_eur": 30607.251526755663,
+   "engineer_eur": 814.535504335104,
+   "expert_minutes": 9.653846153846153,
+   "model_eur": 0.011377430769230769,
+   "latency_p95_s": 2.28
+  }
+ },
+ "retrieval": {
+  "hybrid + filters": {
+   "cause_recall": 1.0,
+   "right_part": 1.0
+  },
+  "keyword + filters": {
+   "cause_recall": 1.0,
+   "right_part": 1.0
+  },
+  "vector, no filters": {
+   "cause_recall": 0.45491803278688525,
+   "right_part": 1.0
+  }
+ },
+ "by_lang": {
+  "en": {
+   "cases": 315,
+   "first_time_fix": 0.8761904761904762,
+   "right_fault": 0.9238095238095239,
+   "right_part": 0.8761904761904762,
+   "wrong_parts": 38,
+   "safety_missing": 1,
+   "uncertified": 0,
+   "visits": 1.1238095238095238,
+   "downtime_h": 32.038048213043496,
+   "downtime_eur": 28834.24339173915,
+   "engineer_eur": 788.8617554803178,
+   "expert_minutes": 2.2222222222222223,
+   "model_eur": 0.011477095238095238,
+   "latency_p95_s": 2.28
+  },
+  "nl": {
+   "cases": 127,
+   "first_time_fix": 0.9448818897637795,
+   "right_fault": 0.9763779527559056,
+   "right_part": 0.9448818897637795,
+   "wrong_parts": 7,
+   "safety_missing": 0,
+   "uncertified": 0,
+   "visits": 1.0551181102362204,
+   "downtime_h": 29.1744306017795,
+   "downtime_eur": 26256.987541601542,
+   "engineer_eur": 750.7833941374048,
+   "expert_minutes": 1.2598425196850394,
+   "model_eur": 0.011201929133858266,
+   "latency_p95_s": 2.28
+  },
+  "de": {
+   "cases": 78,
+   "first_time_fix": 0.8717948717948718,
+   "right_fault": 0.9102564102564102,
+   "right_part": 0.8717948717948718,
+   "wrong_parts": 10,
+   "safety_missing": 0,
+   "uncertified": 0,
+   "visits": 1.1282051282051282,
+   "downtime_h": 32.983982730543424,
+   "downtime_eur": 29685.584457489087,
+   "engineer_eur": 775.0242301216075,
+   "expert_minutes": 1.794871794871795,
+   "model_eur": 0.011260692307692305,
+   "latency_p95_s": 2.28
+  }
+ },
+ "example": {
+  "case": {
+   "id": "S01-0003",
+   "ticket": "Onze Dry vacuum pump (VP-200-010140) is tijdens de dienst gestopt met E301. Hij werd warm voordat hij stopte.",
+   "codes": [
+    "E301"
+   ],
+   "revision": "B"
+  },
+  "trace": [
+   {
+    "tool": "extract_symptom",
+    "out": "temp_rise",
+    "lang": "nl"
+   },
+   {
+    "tool": "parse_log",
+    "out": "none"
+   },
+   {
+    "tool": "read_photo",
+    "out": [
+     "oil_leak"
+    ]
+   },
+   {
+    "tool": "search_manuals",
+    "passages": [
+     "VP-200-TS-E301"
+    ],
+    "candidates": [
+     "bearing_wear",
+     "oil_seal_leak",
+     "cooling_fan"
+    ]
+   },
+   {
+    "tool": "diagnose",
+    "fault": "oil_seal_leak",
+    "confidence": 0.922
+   },
+   {
+    "tool": "lookup_part",
+    "part": "VP-3305-03",
+    "revision": "B",
+    "passage": "VP-200-PR-oil_seal_leak"
+   },
+   {
+    "tool": "safety_plan",
+    "steps": [
+     "loto",
+     "hot_surface"
+    ],
+    "certs": []
+   },
+   {
+    "tool": "create_work_order"
+   }
+  ],
+  "work_order": {
+   "fault": "oil_seal_leak",
+   "part": "VP-3305-03",
+   "safety": [
+    "loto",
+    "hot_surface"
+   ]
+  },
+  "truth": {
+   "fault": "oil_seal_leak",
+   "part": "VP-3305-03"
+  }
+ },
+ "passages": 61,
+ "gateway": {
+  "payg_single": {
+   "requests": 4554066.0,
+   "failed": 1082838.5555556398,
+   "failed_share": 0.2377739130408157,
+   "within_slo_share": 0.37558133575056557,
+   "p50_ms": 61900.0,
+   "p95_ms": 181900.0,
+   "outage_failed": 50552.33333333333,
+   "outage_p95_ms": null,
+   "eur_month": 59982.81024003631,
+   "eur_per_1k_requests": 13.171266782662999,
+   "peak_rpm": 358.5
+  },
+  "ptu_only": {
+   "requests": 4554066.0,
+   "failed": 346578.3333333506,
+   "failed_share": 0.07610296567774125,
+   "within_slo_share": 0.5452981863950119,
+   "p50_ms": 1100.0,
+   "p95_ms": 181100.0,
+   "outage_failed": 50343.99999999999,
+   "outage_p95_ms": null,
+   "eur_month": 26000.0,
+   "eur_per_1k_requests": 5.70918457743148,
+   "peak_rpm": 358.5
+  },
+  "ptu_payg_one_region": {
+   "requests": 4554066.0,
+   "failed": 49442.0,
+   "failed_share": 0.010856655433929198,
+   "within_slo_share": 0.9887503472673878,
+   "p50_ms": 1100.0,
+   "p95_ms": 1900.0,
+   "outage_failed": 49442.0,
+   "outage_p95_ms": null,
+   "eur_month": 31682.09888000007,
+   "eur_per_1k_requests": 6.956881106500255,
+   "peak_rpm": 358.5
+  },
+  "gateway_no_breaker": {
+   "requests": 4554066.0,
+   "failed": 0.0,
+   "failed_share": 0.0,
+   "within_slo_share": 0.988989965245172,
+   "p50_ms": 1100.0,
+   "p95_ms": 1900.0,
+   "outage_failed": 0.0,
+   "outage_p95_ms": 32040.0,
+   "eur_month": 32536.476800000095,
+   "eur_per_1k_requests": 7.14448854080662,
+   "peak_rpm": 358.5
+  },
+  "gateway": {
+   "requests": 4554066.0,
+   "failed": 0.0,
+   "failed_share": 0.0,
+   "within_slo_share": 0.9999377845270407,
+   "p50_ms": 1100.0,
+   "p95_ms": 1900.0,
+   "outage_failed": 0.0,
+   "outage_p95_ms": 2040.0,
+   "eur_month": 32536.476800000095,
+   "eur_per_1k_requests": 7.14448854080662,
+   "peak_rpm": 358.5
+  }
+ },
+ "config_hash": "23970f93584f678e",
+ "split": "dev"
+}

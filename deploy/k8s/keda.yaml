@@ -1,0 +1,32 @@
+# KEDA (the AKS add-on, enabled in infra/bicep) scales the workers on the Service Bus queue, authenticating
+# with the same workload identity as the pods.
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: fsa-servicebus
+  namespace: field-service
+spec:
+  podIdentity:
+    provider: azure-workload
+    identityId: "${AGENT_CLIENT_ID}"
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: fsa-worker
+  namespace: field-service
+spec:
+  scaleTargetRef:
+    name: fsa-worker
+  minReplicaCount: 0
+  maxReplicaCount: 30
+  pollingInterval: 15
+  cooldownPeriod: 300
+  triggers:
+    - type: azure-servicebus
+      authenticationRef: {name: fsa-servicebus}
+      metadata:
+        namespace: "${SERVICE_BUS_NAMESPACE}"
+        queueName: cases
+        messageCount: "5"          # one worker per five waiting cases
+        activationMessageCount: "1"

@@ -1,0 +1,25 @@
+# What a service case costs and how the people involved behave. Assumptions for a European equipment maker.
+travel_hours: [1.0, 4.0]
+engineer_eur_hour: 95
+downtime_eur_hour: 900           # the customer's cost of a stopped machine (assumed; varies widely)
+revisit_days: [1, 3]             # waiting for the right part or a second visit
+part_eur: [120, 2400]
+wrong_part_restock_eur: 90
+expert_minutes: 20               # remote expert review of an uncertain case
+expert_accuracy: 0.92            # the expert finds the right cause
+certified_share: {refrigerant_cert: 0.55, high_voltage: 0.8}
+status_quo:
+  diagnose_hours: 1.5            # on-site search of manuals and trial and error
+  uses_most_common_cause: 0.75   # picks the most common cause for the code; otherwise tries the log
+  log_reading_accuracy: 0.55
+  ignores_revision: 0.18         # orders the part number from the first table found
+  skips_safety_step: 0.03
+safety_classes:
+  loto: "Lock out and tag out the machine (isolate power and pressure) before opening it"
+  hot_surface: "Let the pump cool below 40 °C; surfaces reach 120 °C"
+  high_voltage: "Only qualified electricians; verify zero voltage at the drive bus"
+  refrigerant_cert: "Only engineers with an F-gas certificate may open the refrigerant circuit"
+van_stock_share: 0.55            # the part happens to be on the engineer's van
+part_ship_hours: 18              # a part shipped before dispatch arrives with the engineer
+onsite_confirm_hours: 0.3        # check on site when the diagnosis came before dispatch
+response_hours: 4                # from the call to the first dispatch decision
