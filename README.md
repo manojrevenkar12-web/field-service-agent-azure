@@ -164,7 +164,7 @@ Rules the code enforces (see [AGENTS.md](AGENTS.md)):
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                      # 48 tests
+pytest -q                      # 48 Python tests (the UI has 5 more: cd ui && npm test)
 fsa dev                        # dev seeds, for tuning
 fsa heldout                    # held-out seeds; refuses to run again once results/heldout.lock.json exists
 fsa report && fsa snapshot     # README results and the dashboard data
